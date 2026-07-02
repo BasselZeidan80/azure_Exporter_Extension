@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Azure DevOps Test Case Exporter</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>ADO Test Case Exporter</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- Context detection block -->
+    <section id="contextBlock" class="card">
+      <div id="contextLoading" class="muted">Detecting Test Plan context…</div>
+
+      <div id="contextInfo" class="hidden">
+        <div class="field-row"><span class="label">Organization</span><span id="ctxOrg" class="value"></span></div>
+        <div class="field-row"><span class="label">Project</span><span id="ctxProject" class="value"></span></div>
+        <div class="field-row"><span class="label">Plan ID</span><span id="ctxPlan" class="value"></span></div>
+        <div class="field-row"><span class="label">Suite ID</span><span id="ctxSuite" class="value"></span></div>
+      </div>
+
+      <div id="contextError" class="error hidden">
+        Please open an Azure DevOps Test Suite.
+      </div>
+    </section>
+
+    <!-- PAT block -->
+    <section class="card">
+      <label class="label" for="patInput">Personal Access Token</label>
+      <input type="password" id="patInput" placeholder="Paste your PAT here" autocomplete="off" />
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="rememberPat" />
+        Remember PAT
+      </label>
+
+      <div class="button-row">
+        <button id="saveBtn" class="btn btn-secondary">Save</button>
+        <button id="clearBtn" class="btn btn-danger">Clear PAT</button>
+      </div>
+    </section>
+
+    <!-- Export block -->
+    <section class="card">
+      <div class="button-row">
+        <button id="exportJsonBtn" class="btn btn-primary" disabled>Export JSON</button>
+        <button id="exportCsvBtn" class="btn btn-primary" disabled>Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Progress block -->
+    <section id="progressBlock" class="card hidden">
+      <div id="progressOperation" class="operation">Working…</div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressPercent">0%</span>
+        <span id="progressCounts">0 / 0</span>
+      </div>
+      <div id="progressBatch" class="muted"></div>
+    </section>
+
+    <!-- Status / error block -->
+    <div id="statusMessage" class="status hidden"></div>
+
+  </main>
+
+  <script src="utils.js" type="module"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
